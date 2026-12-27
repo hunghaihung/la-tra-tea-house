@@ -43,6 +43,11 @@ chips.forEach((chip) => {
   });
 });
 
+const requestedCategory = new URLSearchParams(window.location.search).get('category');
+if (requestedCategory) {
+  chips.find((chip) => chip.dataset.filter === requestedCategory)?.click();
+}
+
 const header = document.querySelector('.site-header');
 let scrollFrame = false;
 function updateHeader() {
