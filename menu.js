@@ -78,3 +78,48 @@ if ('IntersectionObserver' in window) {
   }, { threshold: 0.12, rootMargin: '0px 0px -18px 0px' });
   revealCards.forEach((card) => revealObserver.observe(card));
 }
+
+// Let visitors pick up a boba pearl and move it around inside the hero cup.
+document.querySelectorAll('.cup-boba').forEach((pearl) => {
+  const cup = pearl.closest('.cup-body');
+  let dragStart = null;
+
+  const placeAt = (left, top) => {
+    const maxLeft = Math.max(0, cup.clientWidth - pearl.offsetWidth);
+    const maxTop = Math.max(0, cup.clientHeight - pearl.offsetHeight);
+    pearl.style.right = 'auto';
+    pearl.style.bottom = 'auto';
+    pearl.style.left = `${Math.max(0, Math.min(maxLeft, left))}px`;
+    pearl.style.top = `${Math.max(0, Math.min(maxTop, top))}px`;
+  };
+
+  pearl.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    dragStart = { x: event.clientX, y: event.clientY, left: pearl.offsetLeft, top: pearl.offsetTop };
+    placeAt(dragStart.left, dragStart.top);
+    pearl.classList.add('is-dragging');
+    pearl.setPointerCapture(event.pointerId);
+  });
+
+  pearl.addEventListener('pointermove', (event) => {
+    if (!dragStart || !pearl.hasPointerCapture(event.pointerId)) return;
+    placeAt(dragStart.left + event.clientX - dragStart.x, dragStart.top + event.clientY - dragStart.y);
+  });
+
+  const finishDrag = () => {
+    if (!dragStart) return;
+    dragStart = null;
+    pearl.classList.remove('is-dragging');
+    pearl.classList.add('is-moved');
+  };
+  pearl.addEventListener('pointerup', finishDrag);
+  pearl.addEventListener('pointercancel', finishDrag);
+
+  pearl.addEventListener('keydown', (event) => {
+    const steps = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] };
+    if (!steps[event.key]) return;
+    event.preventDefault();
+    pearl.classList.add('is-moved');
+    placeAt(pearl.offsetLeft + steps[event.key][0], pearl.offsetTop + steps[event.key][1]);
+  });
+});

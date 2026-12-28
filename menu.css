@@ -28,3 +28,8 @@
 @media(max-width:900px){.menu-hero-cup{width:190px;height:238px}}
 @media(max-width:650px){.menu-hero-cup{width:132px;height:164px;right:12%;bottom:49px;top:auto;transform:rotate(7deg);animation:menuCupMobile 4.8s ease-in-out infinite}.cup-body{inset:25px 7px 0;border-radius:11px 11px 34px 34px}.cup-straw{top:-29px;width:9px;height:60px}.cup-lid{top:15px;left:4px;right:4px;height:20px}.cup-logo{top:43px;font-size:39px}.cup-label{top:85px;font-size:4px;letter-spacing:1px}.cup-eye{top:106px;width:5px;height:7px}.eye-left{left:42px}.eye-right{right:42px}.cup-smile{top:114px;width:11px;height:7px}.cup-cheek{top:113px;width:10px;height:6px}.cheek-left{left:25px}.cheek-right{right:25px}.cup-boba{width:18px;height:18px}.boba-one{left:8px;bottom:8px}.boba-two{left:30px;bottom:1px}.boba-three{left:53px;bottom:10px}.boba-four{right:8px;bottom:4px}.boba-five{right:29px;bottom:0}.sparkle-one{right:-5px;top:42px;font-size:17px}.sparkle-two{left:-7px;top:82px;font-size:13px}.sparkle-three{right:5px;bottom:17px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.menu-hero-cup,.cup-boba,.cup-eye,.cup-sparkle{animation:none!important}}
+.cup-boba{cursor:grab;touch-action:none;user-select:none;transition:filter .18s,box-shadow .18s;outline:none}
+.cup-boba:hover,.cup-boba:focus-visible{filter:brightness(1.22);box-shadow:0 0 0 4px rgba(235,217,169,.3),inset 2px 2px 4px rgba(255,211,157,.28),0 3px 8px rgba(62,35,22,.28)}
+.cup-boba:focus-visible{outline:2px solid #e5e9c8;outline-offset:3px}
+.cup-boba.is-dragging{cursor:grabbing;z-index:4;filter:brightness(1.25);transform:scale(1.12);box-shadow:0 0 0 5px rgba(235,217,169,.32),0 7px 12px rgba(22,29,21,.32)}
+.cup-boba.is-moved{animation:none}
