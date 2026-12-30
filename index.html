@@ -11,9 +11,26 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="effects.css">
+  <script>
+    try {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('vitra-intro-enabled');
+      }
+    } catch (_) {}
+  </script>
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="site-intro" id="site-intro" role="status" aria-label="Chào mừng bạn đến Vị Trà">
+    <div class="site-intro-top"><span>VỊ TRÀ <i>·</i> TEA HOUSE</span><button class="site-intro-skip" id="site-intro-skip" type="button">Bỏ qua <span aria-hidden="true">↗</span></button></div>
+    <div class="site-intro-center" aria-hidden="true">
+      <div class="intro-cup"><span class="intro-tea"></span><i></i><i></i><i></i></div>
+      <div class="intro-wordmark">V<span>ị</span></div>
+      <p>THƠM VỊ TRÀ · DỊU NGÀY</p>
+      <div class="intro-progress"><span></span></div>
+    </div>
+    <div class="site-intro-bottom"><span>MỘT CHÚT THẢNH THƠI TRONG NGÀY</span><span>01 <i>/</i> 01</span></div>
+  </div>
   <header class="site-header" id="top">
       <a class="brand" href="#top" aria-label="Vị Trà — về đầu trang"><span class="brand-mark" aria-hidden="true">V<span>ị</span></span><span class="brand-name">VỊ TRÀ<small>TEA HOUSE · TRÀ TƯƠI, DỊU LÀNH</small></span></a>
     <button class="menu-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>

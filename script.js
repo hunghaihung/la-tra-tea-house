@@ -2,6 +2,28 @@ const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
 const header = document.querySelector('.site-header');
 
+const siteIntro = document.querySelector('#site-intro');
+if (siteIntro && document.documentElement.classList.contains('vitra-intro-enabled')) {
+  const skipIntro = document.querySelector('#site-intro-skip');
+  let introFinished = false;
+  document.body.classList.add('intro-covered');
+  requestAnimationFrame(() => siteIntro.classList.add('is-ready'));
+  const finishIntro = () => {
+    if (introFinished) return;
+    introFinished = true;
+    siteIntro.classList.add('is-leaving');
+    document.body.classList.remove('intro-covered');
+    document.body.classList.add('intro-content-reveal');
+    window.setTimeout(() => {
+      document.documentElement.classList.remove('vitra-intro-enabled');
+      siteIntro.remove();
+      document.body.classList.remove('intro-content-reveal');
+    }, 720);
+  };
+  skipIntro.addEventListener('click', finishIntro);
+  window.setTimeout(finishIntro, 1780);
+}
+
 toggle.addEventListener('click', () => {
   const isOpen = toggle.getAttribute('aria-expanded') === 'true';
   toggle.setAttribute('aria-expanded', String(!isOpen));
